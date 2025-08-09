@@ -1,0 +1,275 @@
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    color: #333;
+    line-height: 1.6;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+}
+    50% {
+        background-position: 100% 50%;
+}
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.03)"/><circle cx="50" cy="10" r="0.8" fill="rgba(255,255,255,0.04)"/><circle cx="10" cy="50" r="1.2" fill="rgba(255,255,255,0.02)"/><circle cx="90" cy="30" r="0.9" fill="rgba(255,255,255,0.06)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    animation: floatParticles 20s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatParticles {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+}
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+    }
+}
+
+.header {
+    background: white;
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 100; 
+}
+
+.nav-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 300;
+    color: #333;
+    letter-spacing: 2px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 10px;
+}
+
+.separator {
+    color: #cccccc;
+    font-size: 15px;
+    font-weight: 300px;
+}
+
+.separation {
+    color: #cccccc;
+    font-size: 10px;
+    font-weight: 300px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #666;
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 5px;
+    transition: all 0.3s ease;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #999999;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: white;
+    background-color: red;
+    box-sizing: border-box;
+    border-radius: 0;
+    padding: 12px 20px;
+}
+
+.main-content {
+    max-width: 1000px;
+    margin: 5px auto;
+    padding: 30px 30px;
+}
+
+.title-section {
+    margin-bottom: 30px;
+}
+
+hr{
+    opacity: 0.5;
+    filter: blur(1px);
+}
+
+.main-title {
+    font-size: 24px;
+    font-weight: 300;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #333;
+    font-size: 14px;
+}
+
+.filter-menu {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+    justify-content: left;
+}
+
+.filter-item {
+    color: #999;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.filter-item:hover ,.filter-item.active {
+    color: #333;
+}
+
+.hexagon-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    justify-items: center;
+}
+
+.hexagon-item {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+}
+
+.hexagon {
+    width: 200px;
+    height: 173px;
+    position: relative;
+    margin: 0 auto;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.hexagon:before, .hexagon:after {
+    display: none;
+}
+
+.hexagon-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.hexagon-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hexagon:hover {
+    transform: scale(1.1);
+}
+
+.hexagon:hover .hexagon-content {
+    transform: scale(1.1);
+}
+
+@media (max-width: 1024px) {
+    .hexagon-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 750px;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+}
+                    
+.hexagon-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 400px;
+}
+                    
+.hexagon-item {
+    width: 150px;
+    height: 150px;
+}
+                    
+.hexagon {
+    width: 150px;
+    height: 130px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+                    
+.hexagon-content {
+    width: 110px;
+    height: 95px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hexagon-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(8, 1fr);
+        max-width: 200px;
+    }
+}

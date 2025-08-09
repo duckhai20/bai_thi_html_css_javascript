@@ -1,0 +1,53 @@
+body {
+    font-family: Georgia, serif;
+    margin: 20px;
+}
+
+fieldset {
+    border: 2px solid #ccc;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #fefefe;
+}
+
+legend {
+    font-weight: bold;
+    font-size: 1.2em;
+    text-transform: uppercase;
+}
+
+label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+input[type="text"], 
+input[type="email"], 
+input[type="date"], 
+select, 
+textarea {
+    width: 100%;
+    padding: 8px;
+    background-color: #fff9cc;
+    border: 1px solid #ccc;
+}
+
+.checkbox-group label {
+    display: inline-block;
+    width: 140px;
+}
+
+.required::after {
+    content: " *";
+    color: red;
+}
+
+.error {
+    color: red;
+    font-size: 0.9em;
+}
+
+button {
+    padding: 10px 15px;
+    font-size: 1em;
+}
